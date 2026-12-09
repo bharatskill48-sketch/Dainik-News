@@ -10,7 +10,7 @@ const categories=[
 const translations={en:{home:"Home",shorts:"Shorts",astrology:"Astrology",epaper:"E-Paper",games:"Games",bookmarks:"Bookmarks",admin:"Admin Panel",latest:"Latest News",saved:"Bookmarked",breaking:"BREAKING NEWS",read:"Read story",view:"View all"},hi:{home:"होम",shorts:"शॉर्ट्स",astrology:"ज्योतिष",epaper:"ई-पेपर",games:"गेम्स",bookmarks:"बुकमार्क",admin:"एडमिन पैनल",latest:"ताज़ा खबरें",saved:"बुकमार्क",breaking:"ब्रेकिंग न्यूज़",read:"पूरी खबर पढ़ें",view:"सभी देखें"}};
 let lang=localStorage.getItem("dn_lang")||"en", activeCategory="Top";
 const demo=[
- {id:"d1",category:"India",title:"Welcome to DAINIK NEWS",titleHi:"DAINIK NEWS में आपका स्वागत है",summary:"Your daily news destination. Connect your trusted news sources and publish verified updates.",summaryHi:"आपकी रोज़ की खबरों का मंच। विश्वसनीय स्रोतों से खबरें जोड़ें और सत्यापित अपडेट प्रकाशित करें।",body:"DAINIK NEWS is ready for your stories. Use the Admin Panel to add a demo story in this browser.",image:"assets/dainik-news-logo.jpg",date:"Today"},
+ {id:"d1",category:"India",title:"Welcome to DAINIK NEWS",titleHi:"DAINIK NEWS में आपका स्वागत है",summary:"Your daily news destination. Connect your trusted news sources and publish verified updates.",summaryHi:"आपकी रोज़ की खबरों का मंच। विश्वसनीय स्रोतों से खबरें जोड़ें और सत्यापित अपडेट प्रकाशित करें।",body:"DAINIK NEWS is ready for your stories. Use the Admin Panel to add a demo story in this browser.",image:"dainik-news-logo.jpg",date:"Today"},
  {id:"d2",category:"Technology",title:"Technology news and updates",titleHi:"टेक्नोलॉजी की ताज़ा खबरें",summary:"A dedicated space for technology, science and digital updates.",summaryHi:"टेक्नोलॉजी, विज्ञान और डिजिटल दुनिया की खबरें।",body:"This is sample content. Replace it with a verified report before publishing.",image:"",date:"Today"},
  {id:"d3",category:"Sports",title:"Sports desk: latest updates",titleHi:"खेल जगत की ताज़ा खबरें",summary:"Follow sports headlines, match reports and features.",summaryHi:"खेल समाचार, मैच रिपोर्ट और विशेष लेख पढ़ें।",body:"This is sample content. Add real reporting through the Admin Panel.",image:"",date:"Today"},
  {id:"d4",category:"Business",title:"Business and market briefing",titleHi:"कारोबार और बाज़ार समाचार",summary:"Business, jobs, markets and economy coverage in one place.",summaryHi:"कारोबार, नौकरी, बाज़ार और अर्थव्यवस्था की खबरें।",body:"This is sample content. Replace it with a verified report before publishing.",image:"",date:"Today"}
@@ -23,7 +23,7 @@ function renderCategories(){
  $("#categoryStrip").innerHTML=categories.map(c=>`<button class="${activeCategory===c.en?"active":""}" data-cat="${c.en}">${lang==="hi"?c.hi:c.en}</button>`).join("");
  $("#categoryStrip").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;render()});
 }
-function card(a){return `<article class="news-card" data-id="${a.id}"><img src="${a.image||'assets/dainik-news-logo.jpg'}" alt=""><div class="pad"><span class="tag">${categoryName(a.category)}</span><h3>${escapeHtml(titleOf(a))}</h3><p>${escapeHtml(summaryOf(a))}</p><div class="card-foot"><span>${a.date||"Today"}</span><button class="bookmark" data-save="${a.id}" aria-label="Bookmark">${isSaved(a.id)?"★":"☆"}</button></div></div></article>`}
+function card(a){return `<article class="news-card" data-id="${a.id}"><img src="${a.image||'dainik-news-logo.jpg'}" alt=""><div class="pad"><span class="tag">${categoryName(a.category)}</span><h3>${escapeHtml(titleOf(a))}</h3><p>${escapeHtml(summaryOf(a))}</p><div class="card-foot"><span>${a.date||"Today"}</span><button class="bookmark" data-save="${a.id}" aria-label="Bookmark">${isSaved(a.id)?"★":"☆"}</button></div></div></article>`}
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function isSaved(id){return (JSON.parse(localStorage.getItem("dn_saved")||"[]")).includes(id)}
 function render(){
@@ -32,12 +32,12 @@ function render(){
  $("#savedGrid").innerHTML=all.filter(a=>isSaved(a.id)).map(card).join("")||`<p class="muted">${lang==="hi"?"अभी कोई खबर सेव नहीं है।":"No bookmarked stories yet."}</p>`;
  $("#latestTitle").textContent=translations[lang].latest;$("#savedTitle").textContent=translations[lang].saved;$("#breakingLabel").textContent=translations[lang].breaking;
  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=translations[lang][e.dataset.i18n]||e.textContent);
- $("#heroTitle").textContent=titleOf(all[0]);$("#heroSummary").textContent=summaryOf(all[0]);$("#heroImage").src=all[0].image||"assets/dainik-news-logo.jpg";
+ $("#heroTitle").textContent=titleOf(all[0]);$("#heroSummary").textContent=summaryOf(all[0]);$("#heroImage").src=all[0].image||"dainik-news-logo.jpg";
  $("#language").value=lang;
  document.querySelectorAll(".news-card").forEach(el=>el.onclick=e=>{if(e.target.closest("[data-save]"))return;openArticle(el.dataset.id)});
  document.querySelectorAll("[data-save]").forEach(b=>b.onclick=e=>{e.stopPropagation();let s=JSON.parse(localStorage.getItem("dn_saved")||"[]");s=s.includes(b.dataset.save)?s.filter(x=>x!==b.dataset.save):[...s,b.dataset.save];localStorage.setItem("dn_saved",JSON.stringify(s));render();toast("Bookmark updated")});
 }
-function openArticle(id){let a=getArticles().find(x=>x.id===id);if(!a)return;$("#articleContent").innerHTML=`<img src="${a.image||'assets/dainik-news-logo.jpg'}"><span class="tag">${categoryName(a.category)}</span><h2>${escapeHtml(titleOf(a))}</h2><p>${escapeHtml(summaryOf(a))}</p><p>${escapeHtml(a.body||"")}</p><small>${a.date||"Today"}</small>`;$("#articleDialog").showModal()}
+function openArticle(id){let a=getArticles().find(x=>x.id===id);if(!a)return;$("#articleContent").innerHTML=`<img src="${a.image||'dainik-news-logo.jpg'}"><span class="tag">${categoryName(a.category)}</span><h2>${escapeHtml(titleOf(a))}</h2><p>${escapeHtml(summaryOf(a))}</p><p>${escapeHtml(a.body||"")}</p><small>${a.date||"Today"}</small>`;$("#articleDialog").showModal()}
 function toast(t){$("#toast").textContent=t;$("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),2200)}
 function showDrawer(v){$("#drawer").classList.toggle("open",v);$("#overlay").classList.toggle("show",v)}
 $("#menuBtn").onclick=()=>showDrawer(true);$("#closeDrawer").onclick=()=>showDrawer(false);$("#overlay").onclick=()=>showDrawer(false);
