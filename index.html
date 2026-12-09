@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="DAINIK NEWS — Truth, First">
+  <title>DAINIK NEWS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="brand" href="#"><img src="assets/dainik-news-logo.jpg" alt="DAINIK NEWS logo"><span>DAINIK <b>NEWS</b></span></a>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+      <button class="icon-btn" id="notifyBtn" aria-label="Notifications">♧</button>
+      <select id="language" aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option></select>
+    </div>
+  </header>
+
+  <nav class="category-strip" id="categoryStrip"></nav>
+  <main>
+    <section class="breaking"><span class="live-dot"></span><b id="breakingLabel">BREAKING NEWS</b><span id="breakingText">Your daily news, clearly presented.</span></section>
+    <section class="hero" id="hero">
+      <div class="hero-copy"><span class="eyebrow" id="heroTag">TOP STORY</span><h1 id="heroTitle">Welcome to DAINIK NEWS</h1><p id="heroSummary">Truth, First.</p><button class="primary-btn" id="heroRead">Read story</button></div>
+      <img id="heroImage" src="assets/dainik-news-logo.jpg" alt="Top story">
+    </section>
+    <div class="section-heading"><h2 id="latestTitle">Latest News</h2><button class="text-btn" id="viewAll">View all</button></div>
+    <section class="news-grid" id="newsGrid"></section>
+    <section class="section-heading"><h2 id="savedTitle">Bookmarked</h2></section>
+    <section class="news-grid" id="savedGrid"></section>
+  </main>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head"><img src="assets/icon-192.png" alt=""><b>DAINIK NEWS</b><button id="closeDrawer">✕</button></div>
+    <button data-view="home">⌂ <span data-i18n="home">Home</span></button>
+    <button data-view="shorts">▶ <span data-i18n="shorts">Shorts</span></button>
+    <button data-view="epaper">▤ <span data-i18n="epaper">E-Paper</span></button>
+    <button data-view="games">♧ <span data-i18n="games">Games & Quiz</span></button>
+    <button data-view="bookmarks">☆ <span data-i18n="bookmarks">Bookmarks</span></button>
+    <button data-view="admin">⚙ <span data-i18n="admin">Admin Panel</span></button>
+    <p class="drawer-note">सच, सबसे पहले · Truth, First</p>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-view="home">⌂<small data-i18n="home">Home</small></button>
+    <button data-view="shorts">▷<small data-i18n="shorts">Shorts</small></button>
+    <button data-view="astrology">☼<small data-i18n="astrology">Astrology</small></button>
+    <button data-view="epaper">▤<small data-i18n="epaper">E-Paper</small></button>
+    <button data-view="games">♧<small data-i18n="games">Games</small></button>
+  </nav>
+
+  <dialog id="articleDialog"><button class="dialog-close" id="closeArticle">✕</button><div id="articleContent"></div></dialog>
+  <dialog id="adminDialog"><button class="dialog-close" id="closeAdmin">✕</button>
+    <h2>Admin — Publish a story</h2>
+    <p class="notice">Demo mode: stories are saved only in this browser. Add secure sign-in and a cloud database before public launch.</p>
+    <form id="adminForm">
+      <label>Headline (English)<input required id="aTitle" maxlength="140"></label>
+      <label>Headline (Hindi)<input id="aTitleHi" maxlength="140"></label>
+      <label>Category<select id="aCategory"></select></label>
+      <label>Summary<textarea required id="aSummary" rows="3"></textarea></label>
+      <label>Image URL (optional)<input type="url" id="aImage" placeholder="https://..."></label>
+      <label>Story text<textarea id="aBody" rows="5"></textarea></label>
+      <button class="primary-btn" type="submit">Publish story</button>
+    </form>
+  </dialog>
+  <dialog id="searchDialog"><button class="dialog-close" id="closeSearch">✕</button><h2>Search news</h2><input id="searchInput" placeholder="Search headlines or categories..."><div id="searchResults"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
